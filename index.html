@@ -1,0 +1,134 @@
+<!DOCTYPE HTML>
+<html>
+    <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+        <link href="styles.css" rel="stylesheet">
+        <title>Calculator</title>
+    </head>
+    <body>
+        <div class="column" id="CALCULATOR">
+            <div class="flex" id="DISPLAY">
+            </div>
+            <div class="flex row">
+                <div onclick="appendtonumber('7');" class="flex button">7</div>
+                <div onclick="appendtonumber('8');" class="flex button">8</div>
+                <div onclick="appendtonumber('9');" class="flex button">9</div>
+                <div onclick="tryadd();" class="flex button">+</div>
+            </div>
+            <div class="flex row">
+                <div onclick="appendtonumber('4');" class="flex button">4</div>
+                <div onclick="appendtonumber('5');" class="flex button">5</div>
+                <div onclick="appendtonumber('6');" class="flex button">6</div>
+                <div onclick="trysub();" class="flex button">-</div>
+            </div>
+            <div class="flex row">
+                <div onclick="appendtonumber('1');" class="flex button">1</div>
+                <div onclick="appendtonumber('2');" class="flex button">2</div>
+                <div onclick="appendtonumber('3');" class="flex button">3</div>
+                <div onclick="trymul();" class="flex button">*</div>
+            </div>
+            <div class="flex row">
+                <div onclick="clearnum();" class="flex button smalltext">AC</div>
+                <div onclick="appendtonumber('0');" class="flex button">0</div>
+                <div onclick="calc();" class="flex button">=</div>
+                <div onclick="trydiv();" class="flex button">/</div>
+            </div>
+        </div>
+        <script>
+            var number1set = false;
+            var number1 = '0';
+            var operator = '';
+            var number2 = '0';
+
+            function clearnum() {
+                number1set = false;
+                number1 = '0';
+                operator = '';
+                number2 = '0';
+                document.getElementById("DISPLAY").innerHTML = `<p>${number1}</p>`;
+            }
+            function appendtonumber(number) {
+                if (operator == '') {
+                    if (number == '0' && (number1 == '0' || !number1set)) {
+                        number1 = '0';
+                        number1set = true;
+                    } else {
+                        if (number1set && number1 != '0') {
+                            number1 += `${number}`;
+                        } else {
+                            number1 = `${number}`;
+                            number1set = true;
+                        }
+                    }
+                    document.getElementById("DISPLAY").innerHTML = `<p>${number1}</p>`;
+                } else {
+                    if (number2 == '0') {
+                        number2 = `${number}`;
+                    } else {
+                        number2 += `${number}`;
+                    }
+                    document.getElementById("DISPLAY").innerHTML = `<p>${number2}</p>`;
+                } 
+            }
+            function calc() {
+                if (operator == 'add') {
+                    number1 = parseInt(number1) + parseInt(number2);
+                    number1 = number1.toString();
+                    operator = '';
+                    number2 = '0';
+                    number1set = false;
+                    document.getElementById("DISPLAY").innerHTML = `<p>${number1}</p>`;
+                } else if (operator == 'sub') {
+                    number1 = parseInt(number1) - parseInt(number2);
+                    number1 = number1.toString();
+                    operator = '';
+                    number2 = '0';
+                    number1set = false;
+                    document.getElementById("DISPLAY").innerHTML = `<p>${number1}</p>`;
+                } else if (operator == 'mul') {
+                    number1 = parseInt(number1) * parseInt(number2);
+                    number1 = number1.toString();
+                    operator = '';
+                    number2 = '0';
+                    number1set = false;
+                    document.getElementById("DISPLAY").innerHTML = `<p>${number1}</p>`;
+                } else if (operator == 'div') {
+                    number1 = parseInt(number1) / parseInt(number2);
+                    number1 = Math.round(number1);
+                    number1 = number1.toString();
+                    operator = '';
+                    number2 = '0';
+                    number1set = false;
+                    document.getElementById("DISPLAY").innerHTML = `<p>${number1}</p>`;
+                }
+            }
+            function tryadd() {
+                if (operator != '') {
+                    calc();
+                }
+                operator = 'add';
+            }
+            function trysub() {
+                if (operator != '') {
+                    calc();
+                }
+                operator = 'sub';
+            }
+            function trymul() {
+                if (operator != '') {
+                    calc();
+                }
+                operator = 'mul';
+            }
+            function trydiv() {
+                if (operator != '') {
+                    calc();
+                }
+                operator = 'div';
+            }
+            clearnum();
+        </script>
+    </body>
+</html>
